@@ -4143,6 +4143,22 @@
       [[-12, -12, '#c4122f'], [-2, -20, '#3fae5a'], [9, -12, '#f2c04e'], [14, -22, '#c4122f'], [-15, -22, '#5a2a12'], [3, -8, '#5a2a12'], [-6, -28, '#f2c04e']].forEach(function (p) { o += '<rect x="' + (x + p[0]) + '" y="' + (y + p[1]) + '" width="4" height="3.4" rx="1" fill="' + p[2] + '"/>'; });
       for (var k = 0; k < 6; k++) o += '<circle cx="' + (x - 14 + k * 6) + '" cy="' + (y - 30 + (k % 2) * 3) + '" r="1.4" fill="#fff" opacity=".85"/>';
       if (!S.th) o += '<circle cx="' + (x + 2) + '" cy="' + (y + 14) + '" r="8.5" fill="' + handColor() + '"/>';
+    } else if (h === 'shigella') {
+      o += '<g transform="translate(' + (x + 4) + ' ' + (y - 2) + ')">';
+      o += '<path d="M20 -8 Q38 -6 42 12 Q46 30 40 50 Q38 58 42 64 Q34 60 34 50 Q38 30 32 16 Q28 6 18 4Z" fill="#c98a5a" stroke="#7a5a4a" stroke-width="1"/>';
+      o += '<path d="M28 4 Q38 20 36 46" stroke="#e8b48a" stroke-width="1.6" fill="none" opacity=".7"/>';
+      o += '<path d="M8 4 l-4 12 l-4 1 M12 6 l2 12 l-3 2 M-10 2 l-6 11 l-4 0 M-6 4 l-2 12 l-3 1" stroke="#d9c7a8" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/>';
+      o += '<ellipse cx="2" cy="-6" rx="22" ry="12" fill="#7d86a8" stroke="#4b5170" stroke-width="1.2"/>';
+      o += '<path d="M-18 -2 Q2 10 22 -2 Q14 6 2 6 Q-10 6 -18 -2Z" fill="#cfd6c4"/>';
+      for (var sp = 0; sp < 7; sp++) o += '<path d="M' + (-12 + sp * 5) + ' ' + (-16 + Math.abs(sp - 3) * 0.8) + ' l2.5 -5 l2.5 5z" fill="#5a6290"/>';
+      o += '<path d="M-14 -16 Q-26 -30 -42 -24 Q-54 -18 -52 -8 Q-50 0 -38 1 Q-24 2 -16 -4 Q-12 -10 -14 -16Z" fill="#8b94b6" stroke="#4b5170" stroke-width="1.2"/>';
+      o += '<path d="M-44 -18 Q-34 -28 -20 -22" stroke="#a7aecb" stroke-width="2" fill="none" opacity=".8"/>';
+      o += '<path d="M-52 -7 Q-40 -2 -26 -5" stroke="#3a3f5a" stroke-width="1.4" fill="none" stroke-linecap="round"/><path d="M-50 -4 Q-40 2 -30 -1" fill="#d9e0c8"/>';
+      o += '<ellipse cx="-34" cy="-15" rx="7.5" ry="5.5" fill="#949dbf" stroke="#4b5170" stroke-width="1"/><path d="M-40 -15 q6 3 12 0" stroke="#2a2f4a" stroke-width="1.6" fill="none" stroke-linecap="round"/>';
+      o += '<path d="M-20 -22 Q-10 -36 6 -32 Q8 -28 2 -26 Q-8 -26 -14 -18Z" fill="#9aa2c2" stroke="#4b5170" stroke-width="1"/><path d="M-16 -22 Q-8 -30 2 -29" stroke="#e8743a" stroke-width="3" fill="none" stroke-linecap="round"/>';
+      o += '<path d="M-22 -18 Q-16 -12 -18 -6 Q-24 -10 -24 -16Z" fill="#f08a4a" opacity=".85"/>';
+      o += '</g>';
+      if (!S.th) o += '<circle cx="' + x + '" cy="' + (y + 2) + '" r="8.5" fill="' + handColor() + '"/>';
     } else if (h === 'sube') {
       o += '<g transform="rotate(-14 ' + x + ' ' + y + ')">';
       o += '<rect x="' + (x - 22) + '" y="' + (y - 30) + '" width="44" height="28" rx="3.5" fill="#7dd3fc" stroke="#0b5f8a" stroke-width="1.2"/>';
@@ -4333,13 +4349,13 @@
 
   var OUTFITS = [['malla', 'Malla rosa', 'Pink leotard'], ['liberty', 'Lady Liberty', 'Lady Liberty'], ['arc', 'Armadura', 'Armor'], ['pony', 'Denim con strass', 'Rhinestone denim'], ['degas', 'Tul Degas', 'Degas tulle'], ['vampira', 'Vampire Reading', 'Reading vampire'], ['arg', 'Remera Argentina + short', 'Argentina jersey + shorts'], ['boca', 'Remera de Boca + short', 'Boca jersey + shorts'], ['river', 'Remera de River + short', 'River jersey + shorts']];
   var HEADS = [['corona', 'Corona Liberty', 'Liberty crown'], ['sombrero', 'Sombrero rosa', 'Pink hat'], ['plumas', 'Tocado de plumas', 'Feathers'], ['mono', 'Moño', 'Bow'], ['murcielago', 'Alas de murciélago', 'Bat wings'], ['navidad', 'Gorro de Navidad', 'Santa hat'], ['gorra', 'Gorra', 'Cap']];
-  var HANDS2 = [['pandulce', 'Pan dulce', 'Panettone'], ['libro', 'Libro Sinceramente', 'Sinceramente (book)'], ['sube', 'SUBE', 'SUBE card']];
+  var HANDS2 = [['pandulce', 'Pan dulce', 'Panettone'], ['libro', 'Libro Sinceramente', 'Sinceramente (book)'], ['sube', 'SUBE', 'SUBE card'], ['shigella', 'Shigella', 'Shigella']];
   var HANDS = [['antorcha', 'Antorcha', 'Torch'], ['ballesta', 'Ballesta', 'Crossbow'], ['micro', 'Micrófono', 'Mic'], ['ramo', 'Ramo', 'Bouquet'], ['mate', 'Mate', 'Mate'], ['fernet', 'Fernet', 'Fernet'], ['vino', 'Vino', 'Wine'], ['copa', 'Copa de vino', 'Wine glass']];
   var VB = {
     outfit: { malla: '96 196 128 316', liberty: '96 196 128 316', arc: '84 190 152 324', pony: '76 196 168 316', degas: '50 196 220 330', vampira: '84 196 152 316', arg: '84 196 152 320', boca: '84 196 152 320', river: '84 196 152 320' },
     head: { corona: '70 0 180 110', sombrero: '56 14 208 90', plumas: '150 6 90 86', mono: '110 26 100 56', gorra: '98 30 124 80', murcielago: '108 34 116 112', navidad: '100 10 160 100' },
     hand: { antorcha: '60 6 56 110', ballesta: '186 308 104 76', micro: '208 300 40 60', ramo: '204 292 48 62', mate: '208 278 44 86', fernet: '210 278 40 80', vino: '210 266 36 112', copa: '212 290 34 70' },
-    hand2: { pandulce: '62 304 60 64', libro: '64 308 58 66', sube: '62 302 60 42' },
+    hand2: { pandulce: '62 304 60 64', libro: '64 308 58 66', sube: '62 302 60 42', shigella: '36 304 96 70' },
     ride: { moto: '-4 330 204 190' }
   };
 
@@ -4464,7 +4480,7 @@
   document.getElementById('duRandom').addEventListener('click', function () {
     S = {
       outfit: pick(['malla', 'liberty', 'arc', 'pony', 'degas', 'vampira', 'arg', 'boca', 'river']), hair: pick(['rizos', 'semi', 'ondas', 'xl']), hairC: pick(Object.keys(HAIR_C)),
-      head: pick(['none', 'corona', 'sombrero', 'plumas', 'mono', 'murcielago', 'navidad', 'gorra']), hand: pick(['none', 'antorcha', 'ballesta', 'micro', 'ramo', 'mate', 'fernet', 'vino', 'copa']), ride: Math.random() < 0.25 ? 'moto' : 'none', hand2: Math.random() < 0.3 ? pick(['pandulce', 'libro', 'sube']) : 'none',
+      head: pick(['none', 'corona', 'sombrero', 'plumas', 'mono', 'murcielago', 'navidad', 'gorra']), hand: pick(['none', 'antorcha', 'ballesta', 'micro', 'ramo', 'mate', 'fernet', 'vino', 'copa']), ride: Math.random() < 0.25 ? 'moto' : 'none', hand2: Math.random() < 0.3 ? pick(['pandulce', 'libro', 'sube', 'shigella']) : 'none',
       base: pick(['natural', 'natural', 'blanco', 'verde']), shadow: pick(Object.keys(SHADOW)), blush: pick(['suave', 'intenso', 'intenso']), blushC: pick(Object.keys(BLUSH)),
       lips: pick(Object.keys(LIPS)), brows: pick(['normal', 'finitas', 'angulosas']), fx: {}, scene: pick(['estudio', 'ny', 'castillo', 'rodeo', 'alfombra', 'reading', 'barrio', 'anio'])
     };
